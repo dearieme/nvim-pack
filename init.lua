@@ -19,6 +19,8 @@ require("config.completion")
 -- configures the plugin. Colourscheme first so everything after it uses it.
 require("plugins.colorscheme")
 require("plugins.treesitter")
+require("plugins.textobjects")
+require("plugins.mini-ai")
 require("plugins.icons")
 require("plugins.snacks")
 require("plugins.gitsigns")
