@@ -21,8 +21,11 @@ opt.completeopt = "menu,menuone,noselect,popup" -- popup: docs for selected item
 
 -- <CR> always means newline: if the menu is open, close it first (keeping
 -- what's typed), so <CR> never accepts an item. Accept with <C-y>.
+-- MiniPairs.cr() (plugins/mini-pairs.lua) turns {|} + <CR> into a block;
+-- mini.pairs won't map <CR> itself because this mapping exists.
 vim.keymap.set("i", "<CR>", function()
-  return vim.fn.pumvisible() == 1 and "<C-e><CR>" or "<CR>"
+  local newline = _G.MiniPairs and MiniPairs.cr() or "<CR>"
+  return vim.fn.pumvisible() == 1 and "<C-e>" .. newline or newline
 end, { expr = true, desc = "Newline (never accept completion)" })
 
 -- Supertab. In order:
