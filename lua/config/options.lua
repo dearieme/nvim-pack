@@ -61,11 +61,9 @@ opt.splitbelow = true -- :split opens below
 opt.splitkeep = "screen" -- Don't scroll text when splitting
 opt.winminwidth = 5
 
--- Popup menu / completion
+-- Popup menu (completion settings are in config/completion.lua)
 opt.pumheight = 10 -- Max items in the popup menu
 opt.pumblend = 10 -- Slight popup transparency
-opt.completeopt = "menu,menuone,noselect"
-opt.wildmode = "longest:full,full" -- Cmdline: longest common match, then cycle
 
 -- Messages / timing
 opt.shortmess:append({ W = true, I = true, c = true, C = true })

@@ -104,6 +104,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<leader>ss", function() Snacks.picker.lsp_symbols() end, "LSP symbols", "textDocument/documentSymbol")
     map("n", "<leader>sS", function() Snacks.picker.lsp_workspace_symbols() end, "LSP workspace symbols", "workspace/symbol")
 
+    -- Completion: let accepted items apply snippets/edits (config/completion.lua)
+    if client:supports_method("textDocument/completion", buf) then
+      vim.lsp.completion.enable(true, client.id, buf)
+    end
+
     -- Inlay hints on by default (<leader>uh toggles)
     if client:supports_method("textDocument/inlayHint", buf) then
       vim.lsp.inlay_hint.enable(true, { bufnr = buf })

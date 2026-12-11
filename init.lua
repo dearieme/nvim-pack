@@ -13,6 +13,7 @@ vim.g.maplocalleader = ","
 require("config.options")
 require("config.keymaps")
 require("config.autocmds")
+require("config.completion")
 
 -- Plugins: each file calls vim.pack.add() (installing on first run) and then
 -- configures the plugin. Colourscheme first so everything after it uses it.
@@ -23,3 +24,4 @@ require("plugins.snacks")
 require("plugins.mason") -- before lsp: puts mason's bin/ on $PATH
 require("plugins.lsp")
 require("plugins.lazydev")
+require("plugins.snippets")

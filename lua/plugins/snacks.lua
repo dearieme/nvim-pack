@@ -128,6 +128,22 @@ map("n", "]]", function() Snacks.words.jump(vim.v.count1) end, { desc = "Next re
 map("n", "[[", function() Snacks.words.jump(-vim.v.count1) end, { desc = "Prev reference" })
 
 -- Toggles: each shows a notification with the new state
+-- 'autocomplete' is global-local: a buffer has no local value (nil) until one
+-- is set, so fall back to the global value rather than use toggle.option().
+Snacks.toggle.new({
+  id = "autocomplete",
+  name = "Autocomplete (buffer)",
+  get = function()
+    local value = vim.bo.autocomplete
+    if value == nil then
+      return vim.go.autocomplete
+    end
+    return value
+  end,
+  set = function(state)
+    vim.bo.autocomplete = state
+  end,
+}):map("<leader>bc")
 Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
 Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")
 Snacks.toggle.option("relativenumber", { name = "Relative number" }):map("<leader>uL")
