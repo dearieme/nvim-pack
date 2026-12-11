@@ -29,6 +29,7 @@ require("plugins.gitsigns")
 if not vim.g.started_by_firenvim then -- no statusline in the browser
   require("plugins.lualine")
 end
+require("plugins.bufferline")
 require("plugins.mini-pairs") -- after snacks: uses Snacks.toggle
 require("plugins.mason") -- before lsp: puts mason's bin/ on $PATH
 require("plugins.lsp")
