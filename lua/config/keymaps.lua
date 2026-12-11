@@ -109,6 +109,11 @@ map("n", "[e", diag_jump(-1, "ERROR"), { desc = "Prev error" })
 map("n", "]w", diag_jump(1, "WARN"), { desc = "Next warning" })
 map("n", "[w", diag_jump(-1, "WARN"), { desc = "Prev warning" })
 
+-- Update plugins: review pending updates in a buffer; :write applies, :quit cancels
+map("n", "<leader>U", function()
+  vim.pack.update()
+end, { desc = "Update plugins" })
+
 -- Misc
 map("n", "<leader>K", "<cmd>norm! K<cr>", { desc = "Keywordprg" })
 map("n", "<leader>ui", vim.show_pos, { desc = "Inspect pos" })
