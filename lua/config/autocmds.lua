@@ -54,7 +54,7 @@ autocmd("BufReadPost", {
 -- Close helper windows with q
 autocmd("FileType", {
   group = augroup("close_with_q"),
-  pattern = { "help", "qf", "checkhealth", "man", "gitsigns-blame", "grug-far" },
+  pattern = { "help", "qf", "checkhealth", "man", "nvim-pack", "gitsigns-blame", "grug-far" },
   callback = function(ev)
     vim.bo[ev.buf].buflisted = false
     vim.schedule(function()

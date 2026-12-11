@@ -17,3 +17,4 @@ require("config.autocmds")
 -- Plugins: each file calls vim.pack.add() (installing on first run) and then
 -- configures the plugin. Colourscheme first so everything after it uses it.
 require("plugins.colorscheme")
+require("plugins.treesitter")
