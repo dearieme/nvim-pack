@@ -34,3 +34,4 @@ require("plugins.lazydev")
 require("plugins.conform")
 require("plugins.lint")
 require("plugins.snippets")
+require("plugins.which-key") -- last: describes keymaps from everything above

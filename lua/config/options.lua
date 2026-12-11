@@ -68,7 +68,7 @@ opt.pumblend = 10 -- Slight popup transparency
 -- Messages / timing
 opt.shortmess:append({ W = true, I = true, c = true, C = true })
 opt.updatetime = 200 -- Faster CursorHold (and swap writes, but swap is off)
-opt.timeoutlen = 1000 -- Wait for multi-key mappings (Neovim default; LazyVim used 300 with which-key)
+opt.timeoutlen = 300 -- Short wait for multi-key mappings; which-key shows the options
 
 -- Folding (treesitter based; works for filetypes that have a parser)
 opt.foldmethod = "expr"
