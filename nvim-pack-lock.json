@@ -32,6 +32,10 @@
       "rev": "493cc4678488b6352b54fb722eda739014f65129",
       "src": "https://github.com/nvim-mini/mini.snippets"
     },
+    "mini.surround": {
+      "rev": "77f376bdebb3440ad13bc40b48062b29bccb7577",
+      "src": "https://github.com/nvim-mini/mini.surround"
+    },
     "nvim-lspconfig": {
       "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
       "src": "https://github.com/neovim/nvim-lspconfig"
