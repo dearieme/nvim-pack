@@ -35,6 +35,7 @@ require("snacks").setup({
   picker = { enabled = true }, -- Also used for vim.ui.select
   scope = { enabled = true }, -- Scope highlight; ii/ai textobjects, [i ]i jumps
   scroll = { enabled = true }, -- Smooth scrolling
+  statuscolumn = { enabled = true }, -- Gutter: marks/signs | number | git/fold
   words = { enabled = true }, -- Highlight LSP references under cursor
   terminal = {
     win = {

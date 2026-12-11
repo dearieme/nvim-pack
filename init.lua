@@ -21,6 +21,7 @@ require("plugins.colorscheme")
 require("plugins.treesitter")
 require("plugins.icons")
 require("plugins.snacks")
+require("plugins.gitsigns")
 require("plugins.mason") -- before lsp: puts mason's bin/ on $PATH
 require("plugins.lsp")
 require("plugins.lazydev")
