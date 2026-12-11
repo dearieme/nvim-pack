@@ -18,3 +18,5 @@ require("config.autocmds")
 -- configures the plugin. Colourscheme first so everything after it uses it.
 require("plugins.colorscheme")
 require("plugins.treesitter")
+require("plugins.icons")
+require("plugins.snacks")
