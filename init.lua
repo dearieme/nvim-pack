@@ -30,4 +30,6 @@ require("plugins.mini-pairs") -- after snacks: uses Snacks.toggle
 require("plugins.mason") -- before lsp: puts mason's bin/ on $PATH
 require("plugins.lsp")
 require("plugins.lazydev")
+require("plugins.conform")
+require("plugins.lint")
 require("plugins.snippets")

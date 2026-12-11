@@ -11,11 +11,18 @@ require("mason").setup()
 
 -- Mason package names (not lspconfig names) to keep installed.
 local ensure_installed = {
+  -- Language servers (plugins/lsp.lua)
   "bash-language-server",
   "lua-language-server",
   "marksman",
   "perlnavigator",
   "shellcheck", -- used by bash-language-server for diagnostics
+  -- Formatters (plugins/conform.lua); perltidy isn't in mason: pacman perl-tidy
+  "markdown-toc",
+  "shfmt",
+  "stylua",
+  -- Linters (plugins/lint.lua); perlcritic isn't in mason: pacman perl-perl-critic
+  "markdownlint-cli2",
 }
 
 local registry = require("mason-registry")
