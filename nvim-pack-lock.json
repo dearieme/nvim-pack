@@ -8,6 +8,10 @@
       "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
       "src": "https://github.com/stevearc/conform.nvim"
     },
+    "firenvim": {
+      "rev": "302c105ff79c51d3d362eb37210f95f65285926d",
+      "src": "https://github.com/glacambre/firenvim"
+    },
     "flash.nvim": {
       "rev": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a",
       "src": "https://github.com/folke/flash.nvim"
