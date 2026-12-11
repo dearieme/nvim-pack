@@ -26,6 +26,7 @@ require("plugins.flash")
 require("plugins.icons")
 require("plugins.snacks")
 require("plugins.gitsigns")
+require("plugins.lualine")
 require("plugins.mini-pairs") -- after snacks: uses Snacks.toggle
 require("plugins.mason") -- before lsp: puts mason's bin/ on $PATH
 require("plugins.lsp")
