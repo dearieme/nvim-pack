@@ -32,7 +32,16 @@ require("snacks").setup({
   indent = { enabled = true }, -- Indent guides
   input = { enabled = true }, -- Floating vim.ui.input (LSP rename etc.)
   notifier = { enabled = true }, -- Notification popups (vim.notify)
-  picker = { enabled = true }, -- Also used for vim.ui.select
+  picker = { -- Also used for vim.ui.select
+    enabled = true,
+    -- <A-t> in a picker: send its results to a trouble panel (plugins/trouble.lua)
+    actions = {
+      trouble_open = function(...)
+        return require("trouble.sources.snacks").actions.trouble_open.action(...)
+      end,
+    },
+    win = { input = { keys = { ["<a-t>"] = { "trouble_open", mode = { "n", "i" } } } } },
+  },
   scope = { enabled = true }, -- Scope highlight; ii/ai textobjects, [i ]i jumps
   scroll = { enabled = true }, -- Smooth scrolling
   statuscolumn = { enabled = true }, -- Gutter: marks/signs | number | git/fold
