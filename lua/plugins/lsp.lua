@@ -51,7 +51,9 @@ end
 vim.lsp.config("perlnavigator", {
   settings = {
     perlnavigator = {
-      includePaths = { "/home/scott/dev/vX/WCN/lib", "/home/scott/dev/vX/WCN/t/lib" },
+      -- Where WCN's modules are; $workspaceFolder is the project (git) root, so this
+      -- works wherever the repo is checked out. (perl's own @INC is searched too.)
+      includePaths = { "$workspaceFolder/WCN/lib", "$workspaceFolder/WCN/t/lib" },
       perlcriticEnabled = false,
       perlParams = { "-T" },
     },
