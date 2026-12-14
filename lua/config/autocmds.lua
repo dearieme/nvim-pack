@@ -95,3 +95,24 @@ autocmd("BufWritePre", {
     vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
   end,
 })
+
+-- gf: in a repo with WCN/, also look in its WCN/lib and WCN/t/lib (found from
+-- the file's git root, so it works wherever the repo is checked out). Perl's
+-- ftplugin adds perl's @INC and turns Foo::Bar into Foo/Bar.pm.
+autocmd("FileType", {
+  group = augroup("wcn_path"),
+  callback = function(ev)
+    local root = vim.fs.root(ev.buf, ".git")
+    if not root or vim.fn.isdirectory(root .. "/WCN/lib") == 0 then
+      return
+    end
+    local extra = root .. "/WCN/lib," .. root .. "/WCN/t/lib"
+    local path = vim.bo[ev.buf].path
+    if path == "" then
+      path = vim.go.path
+    end
+    if not path:find(extra, 1, true) then
+      vim.bo[ev.buf].path = path .. "," .. extra
+    end
+  end,
+})

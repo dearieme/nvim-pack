@@ -27,7 +27,6 @@ opt.ignorecase = true -- Case-insensitive search...
 opt.smartcase = true -- ...unless the pattern contains a capital
 opt.grepprg = "rg --vimgrep" -- :grep uses ripgrep
 opt.grepformat = "%f:%l:%c:%m"
-opt.path:append("/home/scott/dev/vX/WCN/lib,/home/scott/dev/vX/WCN/t/lib") -- Help 'gf' find Perl libs
 
 -- Movement / scrolling
 opt.scrolloff = 4 -- Lines of context above/below cursor
