@@ -20,9 +20,14 @@ conform.setup({
     sh = { "shfmt" },
     bash = { "shfmt" },
     perl = { "perltidy" }, -- needs Perl::Tidy (pacman: perl-tidy); reads .perltidyrc
-    markdown = { "markdownlint-cli2", "markdown-toc" },
+    markdown = { "prettier", "markdownlint-cli2", "markdown-toc" },
   },
   formatters = {
+    -- Re-wrap markdown prose to 100 columns (matching ~/.markdownlint-cli2.yaml).
+    -- Only markdown uses prettier; these flags override a project's .prettierrc.
+    prettier = {
+      prepend_args = { "--prose-wrap", "always", "--print-width", "100" },
+    },
     -- Only fix markdown when markdownlint has actually reported something
     ["markdownlint-cli2"] = {
       -- Run where its config is, as the linter does (config/markdownlint.lua)

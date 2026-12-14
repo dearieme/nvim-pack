@@ -19,6 +19,7 @@ local ensure_installed = {
   "shellcheck", -- used by bash-language-server for diagnostics
   -- Formatters (plugins/conform.lua); perltidy isn't in mason: pacman perl-tidy
   "markdown-toc",
+  "prettier",
   "shfmt",
   "stylua",
   -- Linters (plugins/lint.lua); perlcritic isn't in mason: pacman perl-perl-critic
