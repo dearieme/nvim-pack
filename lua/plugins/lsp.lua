@@ -150,7 +150,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     -- Signature help
     map("n", "gK", vim.lsp.buf.signature_help, "Signature help", "textDocument/signatureHelp")
-    map("i", "<C-k>", vim.lsp.buf.signature_help, "Signature help", "textDocument/signatureHelp")
+    -- Close the completion menu first: while it's open the signature doesn't show
+    map("i", "<C-k>", function()
+      if vim.fn.pumvisible() == 1 then
+        vim.api.nvim_feedkeys(vim.keycode("<C-e>"), "n", false)
+      end
+      vim.schedule(vim.lsp.buf.signature_help)
+    end, "Signature help", "textDocument/signatureHelp")
 
     -- Code actions
     map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code action", "textDocument/codeAction")
