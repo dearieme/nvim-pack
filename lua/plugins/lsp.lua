@@ -9,6 +9,44 @@
 
 vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
 
+-- perlnavigator's symbol ranges run past the text: packages end a line or two
+-- after the end of the file and every symbol ends at column 100. Snacks'
+-- symbol pickers (<leader>ss / sS) highlight that range in the preview and
+-- error. Pull each end back inside the file; for files that aren't open (from
+-- workspace symbols) just end the range where it starts.
+local function fix_symbol_ranges(symbols, request_uri)
+  local lines = {} -- uri -> buffer lines, or false when the file isn't loaded
+  local function clamp(uri, range)
+    if lines[uri] == nil then
+      local buf = vim.fn.bufnr(vim.uri_to_fname(uri))
+      lines[uri] = buf ~= -1 and vim.api.nvim_buf_is_loaded(buf) and vim.api.nvim_buf_get_lines(buf, 0, -1, false)
+        or false
+    end
+    local text, e = lines[uri], range["end"]
+    if not text then
+      range["end"] = { line = range.start.line, character = range.start.character }
+    elseif e.line >= #text then
+      range["end"] = { line = #text - 1, character = #text[#text] }
+    else
+      e.character = math.min(e.character, #text[e.line + 1])
+    end
+  end
+  local function walk(list, uri)
+    for _, s in ipairs(list) do
+      if s.location then -- SymbolInformation (flat, carries its own uri)
+        clamp(s.location.uri, s.location.range)
+      elseif s.range then -- DocumentSymbol (nested, uri from the request)
+        clamp(uri, s.range)
+        if s.selectionRange then
+          clamp(uri, s.selectionRange)
+        end
+        walk(s.children or {}, uri)
+      end
+    end
+  end
+  walk(symbols, request_uri)
+end
+
 -- Per-server settings (merged over nvim-lspconfig's defaults)
 vim.lsp.config("perlnavigator", {
   settings = {
@@ -18,6 +56,26 @@ vim.lsp.config("perlnavigator", {
       perlParams = { "-T" },
     },
   },
+  -- Fix symbol ranges in every symbol response, whoever asked for them
+  -- (snacks talks to the client directly, bypassing Neovim's handlers)
+  on_init = function(client)
+    local request = client.request
+    client.request = function(self, method, params, handler, bufnr)
+      if method == "textDocument/documentSymbol" or method == "workspace/symbol" then
+        local inner = handler or self.handlers[method] or vim.lsp.handlers[method]
+        local uri = params and params.textDocument and params.textDocument.uri
+        handler = function(err, result, ...)
+          if type(result) == "table" then
+            fix_symbol_ranges(result, uri)
+          end
+          if inner then
+            return inner(err, result, ...)
+          end
+        end
+      end
+      return request(self, method, params, handler, bufnr)
+    end
+  end,
 })
 
 vim.lsp.config("lua_ls", {
