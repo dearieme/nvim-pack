@@ -9,7 +9,9 @@
 
 -- markdown-preview needs a prebuilt helper app downloaded after install and
 -- on update (lazy.nvim's `build`). Registered before vim.pack.add so it also
--- catches the first install.
+-- catches the first install. The synchronous install waits for the download:
+-- the default one runs in a background terminal, and quitting Neovim before
+-- it finishes leaves a truncated binary.
 vim.api.nvim_create_autocmd("PackChanged", {
   group = vim.api.nvim_create_augroup("my_markdown", { clear = true }),
   callback = function(ev)
@@ -18,7 +20,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
       if not data.active then
         vim.cmd.packadd("markdown-preview.nvim")
       end
-      vim.fn["mkdp#util#install"]()
+      vim.fn["mkdp#util#install_sync"](true) -- true: silent
     end
   end,
 })
