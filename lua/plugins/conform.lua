@@ -25,6 +25,10 @@ conform.setup({
   formatters = {
     -- Only fix markdown when markdownlint has actually reported something
     ["markdownlint-cli2"] = {
+      -- Run where its config is, as the linter does (config/markdownlint.lua)
+      cwd = function(_, ctx)
+        return require("config.markdownlint")(ctx.buf)
+      end,
       condition = function(_, ctx)
         return #vim.diagnostic.get(ctx.buf, { namespace = require("lint").get_namespace("markdownlint-cli2") }) > 0
       end,

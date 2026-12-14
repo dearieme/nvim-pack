@@ -34,8 +34,10 @@ local function try_lint()
     end
     return cmd ~= nil and vim.fn.executable(cmd) == 1
   end, lint.linters_by_ft[vim.bo.filetype] or {})
-  if #names > 0 then
-    lint.try_lint(names)
+  for _, name in ipairs(names) do
+    -- markdownlint-cli2 must run where its config is (config/markdownlint.lua)
+    local cwd = name == "markdownlint-cli2" and require("config.markdownlint")(0) or nil
+    lint.try_lint(name, { cwd = cwd })
   end
 end
 
