@@ -20,10 +20,6 @@
       "rev": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a",
       "src": "https://github.com/folke/flash.nvim"
     },
-    "friendly-snippets": {
-      "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
-      "src": "https://github.com/rafamadriz/friendly-snippets"
-    },
     "gitsigns.nvim": {
       "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
@@ -55,10 +51,6 @@
     "mini.pairs": {
       "rev": "e332261859814c307e72458222070f84b6d6f4e8",
       "src": "https://github.com/nvim-mini/mini.pairs"
-    },
-    "mini.snippets": {
-      "rev": "493cc4678488b6352b54fb722eda739014f65129",
-      "src": "https://github.com/nvim-mini/mini.snippets"
     },
     "mini.surround": {
       "rev": "77f376bdebb3440ad13bc40b48062b29bccb7577",

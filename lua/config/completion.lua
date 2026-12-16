@@ -4,9 +4,9 @@
 -- Insert mode: 'autocomplete' opens the popup menu as you type, collecting
 -- items from the sources in 'complete'. The "o" source is 'omnifunc', which
 -- Neovim sets to vim.lsp.omnifunc() when a server attaches, so LSP items
--- (and snippets, via mini.snippets' LSP server) share the menu with words
--- from buffers. LspAttach (plugins/lsp.lua) calls vim.lsp.completion.enable()
--- so accepting an item applies its LSP extras (snippet expansion, imports).
+-- share the menu with words from buffers. LspAttach (plugins/lsp.lua) calls
+-- vim.lsp.completion.enable() so accepting an item applies its LSP extras
+-- (snippet expansion via Neovim's vim.snippet, imports).
 --
 -- Keys:  <Tab>/<S-Tab> next/prev item (supertab, below; <C-n>/<C-p> also)
 --   <C-y> accept   <C-e> cancel   <C-x><C-f> file paths   <C-x><C-o> LSP only

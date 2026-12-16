@@ -40,5 +40,4 @@ require("plugins.trouble")
 require("plugins.todo-comments")
 require("plugins.markdown")
 require("plugins.firenvim")
-require("plugins.snippets")
 require("plugins.which-key") -- last: describes keymaps from everything above
