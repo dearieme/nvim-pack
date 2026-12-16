@@ -19,15 +19,6 @@ end
 
 require("snacks").setup({
   bigfile = { enabled = true }, -- Disable heavy features on huge files
-  dashboard = { -- Start screen (default preset)
-    enabled = true,
-    -- The default sections end with "startup", which reads lazy.nvim's stats
-    -- and errors without it, so list the sections without that one.
-    sections = {
-      { section = "header" },
-      { section = "keys", gap = 1, padding = 1 },
-    },
-  },
   explorer = { enabled = true }, -- Replace netrw when opening a directory
   indent = { enabled = true }, -- Indent guides
   input = { enabled = true }, -- Floating vim.ui.input (LSP rename etc.)

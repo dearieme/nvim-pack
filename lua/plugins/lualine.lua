@@ -7,7 +7,7 @@
 vim.pack.add({ "https://github.com/nvim-lualine/lualine.nvim" })
 
 vim.o.showmode = false -- the mode is in the statusline, not the command line
-vim.o.ruler = false -- so is the position (ruler would show on the dashboard)
+vim.o.ruler = false -- so is the position
 
 -- File path relative to the file's git root (else ~-relative), with markers
 local function path()
@@ -30,7 +30,6 @@ require("lualine").setup({
   options = {
     theme = "auto", -- picks catppuccin's theme from the colourscheme
     globalstatus = true,
-    disabled_filetypes = { statusline = { "snacks_dashboard" } },
   },
   sections = {
     lualine_a = { "mode" },

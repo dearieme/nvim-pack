@@ -65,7 +65,9 @@ opt.pumheight = 10 -- Max items in the popup menu
 opt.pumblend = 10 -- Slight popup transparency
 
 -- Messages / timing
-opt.shortmess:append({ W = true, I = true, c = true, C = true })
+-- W: no "written" message; c, C: no completion-menu messages. ('I' is left out
+-- so Neovim's intro screen shows when starting without a file.)
+opt.shortmess:append({ W = true, c = true, C = true })
 opt.updatetime = 200 -- Faster CursorHold (and swap writes, but swap is off)
 opt.timeoutlen = 300 -- Short wait for multi-key mappings; which-key shows the options
 
