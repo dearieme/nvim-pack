@@ -18,7 +18,7 @@ local function fix_symbol_ranges(symbols, request_uri)
   local lines = {} -- uri -> buffer lines, or false when the file isn't loaded
   local function clamp(uri, range)
     if lines[uri] == nil then
-      local buf = vim.fn.bufnr(vim.uri_to_fname(uri))
+      local buf = vim.fn.bufnr(vim.uri.to_fname(uri))
       lines[uri] = buf ~= -1 and vim.api.nvim_buf_is_loaded(buf) and vim.api.nvim_buf_get_lines(buf, 0, -1, false)
         or false
     end

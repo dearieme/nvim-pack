@@ -13,18 +13,19 @@
 --   Inside a snippet <Tab>/<S-Tab> jump between fields instead
 -- <leader>bc toggles autocomplete for the buffer (plugins/snacks.lua).
 --------------------------------------------------------------------------------
-local opt = vim.opt
+local o = vim.o
 
-opt.autocomplete = true
-opt.complete = "o,.,w,b,u" -- LSP, this buffer, visible windows, listed, unloaded
-opt.completeopt = "menu,menuone,noselect,popup" -- popup: docs for selected item
+o.autocomplete = true
+o.complete = "o,.,w,b,u" -- LSP, this buffer, visible windows, listed, unloaded
+o.completeopt = "menu,menuone,noselect,popup" -- popup: docs for selected item
 
 -- <CR> always means newline: if the menu is open, close it first (keeping
 -- what's typed), so <CR> never accepts an item. Accept with <C-y>.
--- MiniPairs.cr() (plugins/mini-pairs.lua) turns {|} + <CR> into a block;
+-- mini.pairs' cr() (plugins/mini-pairs.lua) turns {|} + <CR> into a block;
 -- mini.pairs won't map <CR> itself because this mapping exists.
 vim.keymap.set("i", "<CR>", function()
-  local newline = _G.MiniPairs and MiniPairs.cr() or "<CR>"
+  local mini_pairs = package.loaded["mini.pairs"] -- nil until it's set up
+  local newline = mini_pairs and mini_pairs.cr() or "<CR>"
   return vim.fn.pumvisible() == 1 and "<C-e>" .. newline or newline
 end, { expr = true, desc = "Newline (never accept completion)" })
 
@@ -51,8 +52,8 @@ vim.keymap.set({ "i", "s" }, "<S-Tab>", supertab(-1, "<S-Tab>", "<C-p>"), { expr
 --------------------------------------------------------------------------------
 -- Command line: open the wildmenu popup as you type :commands and /searches
 --------------------------------------------------------------------------------
-opt.wildmode = "noselect:lastused,full" -- Show menu without selecting; <Tab> cycles
-opt.wildoptions = "pum" -- As a popup menu
+o.wildmode = "noselect:lastused,full" -- Show menu without selecting; <Tab> cycles
+o.wildoptions = "pum" -- As a popup menu
 
 vim.api.nvim_create_autocmd("CmdlineChanged", {
   group = vim.api.nvim_create_augroup("my_cmdline_autocomplete", { clear = true }),

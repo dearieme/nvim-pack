@@ -32,8 +32,8 @@ local moves = {
 -- elsewhere keys like ]c keep their built-in meaning.
 local function attach(buf)
   local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype)
-  local ok, query = pcall(vim.treesitter.query.get, lang or "", "textobjects")
-  if not (ok and query) then
+  local ok, textobjects = pcall(vim.treesitter.query.get, lang or "", "textobjects")
+  if not (ok and textobjects) then
     return
   end
   for key, m in pairs(moves) do

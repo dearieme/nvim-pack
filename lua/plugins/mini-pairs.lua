@@ -41,7 +41,7 @@ pairs.open = function(pair, neigh_pattern)
   end
 
   -- Inside a string (treesitter capture under the cursor)
-  local ok, captures = pcall(vim.treesitter.get_captures_at_pos, 0, cursor[1] - 1, math.max(cursor[2] - 1, 0))
+  local ok, captures = pcall(vim.treesitter.get_captures, 0, { cursor[1] - 1, math.max(cursor[2] - 1, 0) })
   for _, capture in ipairs(ok and captures or {}) do
     if vim.tbl_contains(skip_ts, capture.capture) then
       return o
