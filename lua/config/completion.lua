@@ -16,6 +16,17 @@
 local o = vim.o
 
 o.autocomplete = true
+
+-- Not in snacks' input boxes (picker search, rename prompts): words from other
+-- buffers are no use there, and while the menu is open Neovim reports typing as
+-- TextChangedP instead of TextChangedI, so the picker stops filtering.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("my_no_autocomplete", { clear = true }),
+  pattern = { "snacks_picker_input", "snacks_input" },
+  callback = function(ev)
+    vim.bo[ev.buf].autocomplete = false
+  end,
+})
 o.complete = "o,.,w,b,u" -- LSP, this buffer, visible windows, listed, unloaded
 o.completeopt = "menu,menuone,noselect,popup" -- popup: docs for selected item
 
