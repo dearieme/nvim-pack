@@ -36,6 +36,25 @@ wk.setup({
   },
 })
 
+-- Registers popup (" and insert <C-r>): which-key lists * and + only once
+-- Neovim's clipboard provider is loaded, which otherwise happens on first use
+-- of the clipboard. has() loads it.
+-- On a remote machine with no clipboard tool, the provider is the terminal
+-- itself (OSC 52): reading it can prompt or be slow, so list * and + without
+-- previews there.
+local registers = require("which-key.plugins.registers") ---@type any
+local expand_registers, all_registers = registers.expand, registers.registers
+registers.expand = function()
+  local osc52 = vim.fn.has("clipboard") == 1 and vim.fn["provider#clipboard#Executable"]() == "OSC 52"
+  registers.registers = osc52 and all_registers:gsub("[*+]", "") or all_registers
+  local items = expand_registers()
+  if osc52 then
+    table.insert(items, 1, { key = "*", desc = "selection clipboard", value = "(via terminal, no preview)" })
+    table.insert(items, 2, { key = "+", desc = "system clipboard", value = "(via terminal, no preview)" })
+  end
+  return items
+end
+
 vim.keymap.set("n", "<leader>?", function()
   wk.show({ global = false })
 end, { desc = "Buffer keymaps (which-key)" })
