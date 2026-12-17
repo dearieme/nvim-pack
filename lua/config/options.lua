@@ -35,6 +35,7 @@ o.jumpoptions = "view" -- <C-o>/<C-i> restore the view, not just the cursor
 o.smoothscroll = true -- Scroll wrapped lines by screen line
 
 -- Appearance
+o.guifont = "Maple Mono NF:h15" -- GUIs only (firenvim); terminals use their own font
 o.number = true -- I like actual line numbers...
 o.relativenumber = false -- ...not relative ones
 o.cursorline = true

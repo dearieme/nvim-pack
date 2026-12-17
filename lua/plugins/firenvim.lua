@@ -33,7 +33,3 @@ vim.g.firenvim_config = {
     },
   },
 }
-
-if vim.g.started_by_firenvim then -- set by the browser launcher
-  vim.o.guifont = "Maple Mono NF:h11"
-end
