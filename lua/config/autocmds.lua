@@ -75,6 +75,16 @@ autocmd("FileType", {
   end,
 })
 
+-- Markdown: a fold per heading at every depth (# to ######), not just the top
+-- level that options.lua's foldnestmax = 1 allows elsewhere
+autocmd("FileType", {
+  group = augroup("markdown_folds"),
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.foldnestmax = 6
+  end,
+})
+
 -- Don't hide quotes in JSON
 autocmd("FileType", {
   group = augroup("json_conceal"),
