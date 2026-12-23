@@ -1,5 +1,4 @@
 -- Neovim config built on the native plugin manager (vim.pack).
--- Run with: NVIM_APPNAME=nvim-pack nvim
 
 --------------------------------------------------------------------------------
 -- Leaders
@@ -26,6 +25,7 @@ require("plugins.flash")
 require("plugins.icons")
 require("plugins.snacks")
 require("plugins.gitsigns")
+require("plugins.diffview")
 if not vim.g.started_by_firenvim then -- no statusline or buffer tabs in the browser
   require("plugins.lualine")
   require("plugins.bufferline")
