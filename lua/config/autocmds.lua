@@ -85,6 +85,38 @@ autocmd("FileType", {
   end,
 })
 
+-- Markdown: wrap at 100 to match prettier and markdownlint (plugins/conform.lua,
+-- ~/.markdownlint-cli2.yaml), so typing, gq and <leader>cf agree
+autocmd("FileType", {
+  group = augroup("markdown_textwidth"),
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.textwidth = 100
+  end,
+})
+
+-- Markdown: strip trailing whitespace on save, except a hard line break (two
+-- spaces after text, with more of the paragraph on the next line), which is
+-- kept as exactly two spaces. Only changed lines are rewritten.
+autocmd("BufWritePre", {
+  group = augroup("markdown_trailing_ws"),
+  pattern = { "*.md", "*.markdown" },
+  callback = function(ev)
+    local lines = vim.api.nvim_buf_get_lines(ev.buf, 0, -1, false)
+    for i, line in ipairs(lines) do
+      local text, ws = line:match("^(.-)([ \t]+)$")
+      if ws then
+        local next_line = lines[i + 1]
+        local hard_break = text:find("%S") and ws:match("^  +$") and next_line and next_line:find("%S")
+        local new = hard_break and text .. "  " or text
+        if new ~= line then
+          vim.api.nvim_buf_set_lines(ev.buf, i - 1, i, false, { new })
+        end
+      end
+    end
+  end,
+})
+
 -- Don't hide quotes in JSON
 autocmd("FileType", {
   group = augroup("json_conceal"),
