@@ -18,7 +18,6 @@ local ensure_installed = {
   "perlnavigator",
   "shellcheck", -- used by bash-language-server for diagnostics
   -- Formatters (plugins/conform.lua); perltidy isn't in mason: pacman perl-tidy
-  "markdown-toc",
   "prettier",
   "shfmt",
   "stylua",

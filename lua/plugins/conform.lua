@@ -20,8 +20,8 @@ conform.setup({
     sh = { "shfmt" },
     bash = { "shfmt" },
     perl = { "perltidy" }, -- needs Perl::Tidy (pacman: perl-tidy); reads .perltidyrc
-    -- markdown-toc first, so prettier turns its * sub-bullets into -
-    markdown = { "markdown-toc", "prettier", "markdownlint-cli2" },
+    -- toc first, so prettier tidies the list it writes
+    markdown = { "toc", "prettier", "markdownlint-cli2" },
   },
   formatters = {
     -- Re-wrap markdown prose to 100 columns (matching ~/.markdownlint-cli2.yaml).
@@ -39,15 +39,15 @@ conform.setup({
         return #vim.diagnostic.get(ctx.buf, { namespace = require("lint").get_namespace("markdownlint-cli2") }) > 0
       end,
     },
-    -- Only regenerate a table of contents where a <!-- toc --> marker exists
-    ["markdown-toc"] = {
+    -- Table of contents between <!-- toc --> and <!-- tocstop -->, in files
+    -- that have the marker (config/markdown_toc.lua)
+    toc = {
       condition = function(_, ctx)
-        for _, line in ipairs(vim.api.nvim_buf_get_lines(ctx.buf, 0, -1, false)) do
-          if line:find("<!%-%- toc %-%->") then
-            return true
-          end
-        end
-        return false
+        return require("config.markdown_toc").has_marker(vim.api.nvim_buf_get_lines(ctx.buf, 0, -1, false))
+      end,
+      format = function(_, ctx, lines, callback)
+        local indent = vim.bo[ctx.buf].expandtab and (" "):rep(ctx.shiftwidth) or "\t"
+        callback(nil, require("config.markdown_toc").update(lines, indent))
       end,
     },
     injected = { options = { ignore_errors = true } },
