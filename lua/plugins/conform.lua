@@ -20,7 +20,8 @@ conform.setup({
     sh = { "shfmt" },
     bash = { "shfmt" },
     perl = { "perltidy" }, -- needs Perl::Tidy (pacman: perl-tidy); reads .perltidyrc
-    markdown = { "prettier", "markdownlint-cli2", "markdown-toc" },
+    -- markdown-toc first, so prettier turns its * sub-bullets into -
+    markdown = { "markdown-toc", "prettier", "markdownlint-cli2" },
   },
   formatters = {
     -- Re-wrap markdown prose to 100 columns (matching ~/.markdownlint-cli2.yaml).
